@@ -20,12 +20,9 @@
 #include <Preferences.h>
 #include "esp_timer.h"
 
-// ===================== USER CONFIG =====================
-const char* WIFI_SSID = "your-wifi";
-const char* WIFI_PASS = "PASTE_WIFI_PASSWORD_HERE";
-const char* BOT_TOKEN = "PASTE_BOT_TOKEN_HERE";
-const char* ALLOWED_CHATS[] = { "111111111", "222222222" };   // from @userinfobot
+#include "secrets.h"   // WiFi, bot token, allowed chats. Copy secrets.example.h to secrets.h and fill it in.
 
+// ===================== USER CONFIG =====================
 const int NUM_MODULES = 8;
 // Flap order on Morgan's drum, starting with the flap at the magnet: blank, A-Z, 0-9.
 const char CHARSET[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";

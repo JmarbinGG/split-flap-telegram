@@ -25,6 +25,7 @@ stl/
   original/        Morgan's unchanged parts + all 37 flaps
 firmware/
   SplitFlapTelegram/SplitFlapTelegram.ino
+  SplitFlapTelegram/secrets.example.h   template: copy to secrets.h (gitignored)
 docs/
   BUILD_NOTES.md   full wiring, pin tables, first power-up
   PARTS.md         bill of materials with links
@@ -76,10 +77,10 @@ Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Pl
 1. Arduino IDE → install the **ESP32** boards package. Board: **ESP32 Dev Module**.
 2. Install the libraries **UniversalTelegramBot** (Brian Lough) and **ArduinoJson**.
 3. Create a bot with **@BotFather** and copy its token. Get the chat IDs of everyone allowed to send messages from **@userinfobot**.
-4. In `SplitFlapTelegram.ino`, fill in the `USER CONFIG` block: WiFi name and password, bot token, allowed chat IDs.
+4. In `firmware/SplitFlapTelegram/`, copy `secrets.example.h` to `secrets.h` and fill in your WiFi name and password, bot token and allowed chat IDs.
 5. Flash.
 
-**Never commit your real WiFi password or bot token.** Anyone with the token can control the board.
+`secrets.h` is in `.gitignore`, so your real WiFi password and bot token stay out of git. Anyone with the token can control the board, so never share it.
 
 ### Telegram commands
 

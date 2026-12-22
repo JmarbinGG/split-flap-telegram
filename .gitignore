@@ -1,0 +1,8 @@
+# Real credentials. Copy firmware/SplitFlapTelegram/secrets.example.h to secrets.h.
+secrets.h
+
+# OS / editor junk
+.DS_Store
+*.swp
+.vscode/
+build/

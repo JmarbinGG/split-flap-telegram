@@ -87,7 +87,7 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 ## First power-up
 
 1. Arduino IDE: install the ESP32 boards package, plus the UniversalTelegramBot and ArduinoJson libraries. Board: "ESP32 Dev Module".
-2. Make a bot with @BotFather. Get your chat ID and hers from @userinfobot. Put them, plus your WiFi details, at the top of the sketch.
+2. Make a bot with @BotFather and get chat IDs from @userinfobot. Copy `secrets.example.h` to `secrets.h` next to the sketch and fill in the token, chat IDs and WiFi details. `secrets.h` is gitignored.
 3. Flash before closing the endplate. To reflash later, take the endplate off (2 screws).
 4. On boot, each module homes **one at a time** (about a minute total). Each one turns until its magnet trips the shared line, measures one full turn, and parks.
 5. Send `/status`. A "NOT HOMED" module means the magnet is flipped or the sensor is too far away.
