@@ -19,8 +19,8 @@ Use Morgan's files for everything except these 4 replacements.
 
 - **Magnet:** Your 5 × 3 sits in a new ⌀5.2 × 3.1 pocket in the hub at the drum's **far** end, 9 mm from the axis. His 3 × 1 notch at the motor end is no longer used.
 - **Hall sensor:** Each drum's far end faces the next module's side wall, 1.1 mm away. So the sensor for drum *k* sits in a pocket on the **outside of module k+1's wall**, 9 mm left of the axis. The sensor for drum 8 sits in Sandwich Plate R.
-- **Sensor wires:** A 2.8 × 1.0 mm groove runs down and back from the sensor pocket to the electronics bay. The three legs lie in the groove; solder thin wire on at the bay end. On Sandwich Plate R the legs go straight through the plate into the endplate cavity instead.
-- **ESP32:** Lives in the deeper left endplate, along with your barrel jack (⌀8.2 hole, 14 mm clear around it, drill bigger if your jack needs it). The endplate screws become M3 × 22.
+- **Sensor wires:** A 3.2 × 1.0 mm groove runs down and back from the sensor pocket to the electronics bay. The three legs lie in the groove; solder thin wire on at the bay end. On Sandwich Plate R the legs go straight through the plate into the endplate cavity instead.
+- **ESP32:** Lives in the deeper left endplate, along with your barrel jack (⌀8.2 hole, 14 mm clear around it, drill bigger if your jack needs it). The endplate screws become M3 × 18 (M3 × 22 would hit module 1).
 
 ## Electronics
 
@@ -80,8 +80,8 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 - M3 × 30 countersunk ×32
 - M3 nuts ×40
 - M3 heat-set inserts ×4
-- M3 threaded rod ×4, each 8 × 37.9 + 11 = 314 mm (unchanged: the deeper endplate sits outside the rods)
-- M3 × 22 ×2 for Endplate L
+- M3 threaded rod ×4, each about 308 mm: they run from Sandwich L's nut traps into Sandwich R's blind holes, so the 8 × 37.9 + 11 = 314 mm formula is about 5 mm too long. 300 mm pre-cut rods also work.
+- M3 × 18 ×2 for Endplate L
 - M3 × 8 ×2 for Endplate R
 
 ## First power-up

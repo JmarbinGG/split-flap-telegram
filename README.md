@@ -36,7 +36,7 @@ docs/
 | File | Qty | Change |
 |---|---|---|
 | `Character Drum - 5x3 magnet.stl` | 8 | ⌀5.2 × 3.1 mm magnet pocket in the far-end hub, 9 mm from the axis |
-| `Enclosure - outer sensor.stl` | 8 | A3144 pocket + 2.8 × 1 mm wire groove on the outside of the side wall |
+| `Enclosure - outer sensor.stl` | 8 | A3144 pocket + 3.2 × 1 mm wire groove on the outside of the side wall |
 | `Sandwich Plate R - sensor.stl` | 1 | Sensor pocket for module 8 |
 | `Endplate L - ESP32 box.stl` | 1 | 14 mm deeper; holds the ESP32 devkit and a barrel jack (⌀8.2 hole) |
 
@@ -67,7 +67,7 @@ Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Pl
 3. **Print the rest.** PLA as Morgan designed it. About 700–800 g total. Flaps print best with a 0.2 mm nozzle at 0.1 mm layers; AMS waste is small if every plate is full.
 4. **Wire it:** [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md).
 5. **Flash** before closing the left endplate.
-6. **Assemble** on four M3 threaded rods, each 8 × 37.9 + 11 ≈ 314 mm.
+6. **Assemble** on four M3 threaded rods, each about 308 mm (300 mm pre-cut also works; 310 mm or longer won't fit).
 7. **Calibrate** each module from Telegram.
 
 ---

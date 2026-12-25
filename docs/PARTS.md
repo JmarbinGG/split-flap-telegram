@@ -21,9 +21,9 @@ Prices are rough AliExpress prices and change constantly. Search links are used 
 |---|---|---|
 | M3 × 30 countersunk screws | 32 | [search](https://www.aliexpress.com/w/wholesale-m3-countersunk-hex-socket-screw-304.html) |
 | M3 × 8 countersunk screws | 2 | same listing (Endplate R) |
-| M3 × 22 countersunk screws | 2 | same listing (Endplate L) |
+| M3 × 18 countersunk screws | 2 | same listing (Endplate L) |
 | M3 nuts | 40 | [search](https://www.aliexpress.com/w/wholesale-m3-hex-nut-304.html) |
-| M3 threaded rod | 4 × ~314 mm | [search](https://www.aliexpress.com/w/wholesale-m3-threaded-rod-304.html). Buy 350 or 500 mm and cut |
+| M3 threaded rod | 4 × ~308 mm | [300 mm pre-cut](https://www.aliexpress.us/item/3256807982410128.html) works with no cutting; or cut 500 mm rods to ~308. Not 310+ |
 | M3 × 5 mm brass heat-set inserts | 4 | [listing](https://www.aliexpress.com/item/1005004317573745.html) |
 
 ## Supplies
