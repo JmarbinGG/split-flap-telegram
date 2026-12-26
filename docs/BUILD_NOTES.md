@@ -2,7 +2,7 @@
 
 ## What to print
 
-Use Morgan's files for everything except these 4 replacements.
+Use Morgan's files for everything except these 5 replacements.
 
 | Part | Qty | File |
 |---|---|---|
@@ -10,14 +10,17 @@ Use Morgan's files for everything except these 4 replacements.
 | Enclosure | 8 | **Enclosure - outer sensor.stl** (replaces his enclosure) |
 | Sandwich Plate R | 1 | **Sandwich Plate R - sensor.stl** |
 | Endplate L | 1 | **Endplate L - ESP32 box.stl** (14 mm deeper) |
-| Flaps, gears, gear plate, shim, wire retainer, Sandwich Plate L, Endplate R | as his guide | his originals, unchanged |
+| Center Gear | 8 | **Center Gear - loose bore.stl** (replaces his center gear) |
+| Flaps, motor gear, gear plate, shim, wire retainer, Sandwich Plate L, Endplate R | as his guide | his originals, unchanged |
 
 - Print the drum far-end face down so the new magnet pocket is open on the bed side. Print the enclosure the way he does.
+- Print the center gear flat end down (the file is already turned that way) with **supports off**, so no support ends up in its bore. Print the gear plate with 6 wall loops so its thin peg comes out solid.
 - The display gets 14 mm longer on the left, about 334 mm overall.
 
 ## What changed and why
 
 - **Magnet:** Your 5 × 3 sits in a new ⌀5.2 × 3.1 pocket in the hub at the drum's **far** end, 9 mm from the axis. His 3 × 1 notch at the motor end is no longer used.
+- **Center gear:** His bore leaves only 0.05 mm per side around the peg (⌀4.73 on ⌀4.63). It jammed and snapped in the first test print, so the bore is now ⌀5.03 (0.2 mm per side) with a 0.4 mm chamfer at the mouth. The teeth are unchanged.
 - **Hall sensor:** Each drum's far end faces the next module's side wall, 1.1 mm away. So the sensor for drum *k* sits in a pocket on the **outside of module k+1's wall**, 9 mm left of the axis. The sensor for drum 8 sits in Sandwich Plate R.
 - **Sensor wires:** A 3.2 × 1.0 mm groove runs down and back from the sensor pocket to the electronics bay. The three legs lie in the groove; solder thin wire on at the bay end. On Sandwich Plate R the legs go straight through the plate into the endplate cavity instead.
 - **ESP32:** Lives in the deeper left endplate, along with your barrel jack (⌀8.2 hole, 14 mm clear around it, drill bigger if your jack needs it). The endplate screws become M3 × 18 (M3 × 22 would hit module 1).
@@ -96,6 +99,7 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 
 ## Known risks (none of this has been built or tested yet)
 
+- **Center gear:** The looser bore hasn't been test-printed. The gear must spin freely on the peg before the drum goes on.
 - **Sensor gap:** About 1.3 mm from magnet to sensor face. If a module never trips, glue the magnet slightly proud of the pocket or sand the sensor pocket deeper.
 - **Wall hole:** The 10-wire runs between paired modules are the tightest fit. Test-fit wire through one printed enclosure before building all 8.
 - **Untested firmware:** The firmware hasn't been compiled here. Expect to fix small compile errors on the first build.
