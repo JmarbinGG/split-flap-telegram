@@ -2,7 +2,7 @@
 
 An 8-character, 3D-printed split-flap display that shows messages you send it over Telegram.
 
-This is a remix of **[Morgan Manly's Split Flap Display](https://github.com/ManlyMorgan/Split-Flap-Display)** ([MakerWorld](https://makerworld.com/en/models/1116618-split-flap-display-modular-with-web-interface)). His mechanics and flaps are used unchanged. What's different:
+This is a remix of **[Morgan Manly's Split Flap Display](https://github.com/ManlyMorgan/Split-Flap-Display)** ([MakerWorld](https://makerworld.com/en/models/1116618-split-flap-display-modular-with-web-interface)). His flaps are used unchanged, and so are his mechanics except for a looser center gear. What's different:
 
 | | Original | This remix |
 |---|---|---|
@@ -21,7 +21,7 @@ This is a remix of **[Morgan Manly's Split Flap Display](https://github.com/Manl
 
 ```
 stl/
-  modified/        4 parts changed for this remix (print these instead of the originals)
+  modified/        5 parts changed for this remix (print these instead of the originals)
   original/        Morgan's unchanged parts + all 37 flaps
 firmware/
   SplitFlapTelegram/SplitFlapTelegram.ino
@@ -39,10 +39,11 @@ docs/
 | `Enclosure - outer sensor.stl` | 8 | A3144 pocket + 3.2 × 1 mm wire groove on the outside of the side wall |
 | `Sandwich Plate R - sensor.stl` | 1 | Sensor pocket for module 8 |
 | `Endplate L - ESP32 box.stl` | 1 | 14 mm deeper; holds the ESP32 devkit and a barrel jack (⌀8.2 hole) |
+| `Center Gear - loose bore.stl` | 8 | Bore for the gear plate's peg opened from ⌀4.73 to ⌀5.03 mm (0.2 mm clearance per side, was 0.05), with a 0.4 mm chamfer at the mouth. Already oriented for printing; print it without supports |
 
 ### Original parts (unchanged, from Morgan)
 
-Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Plate L, Endplate R (×1 each), and the flaps (37 per module: blank, A–Z, 0–9).
+Gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Plate L, Endplate R (×1 each), and the flaps (37 per module: blank, A–Z, 0–9).
 
 ---
 
@@ -106,6 +107,7 @@ Send 8 spaces, then use `/nudge N 10` or `/nudge N -10` until module N shows a c
 
 ## Known risks (rev 0)
 
+- The original center gear jammed on the gear plate's peg and snapped in the first test print. The looser one is untested. It must spin freely on the peg; don't force it.
 - The ~1.3 mm sensor gap is untested. If a module won't home, seat the magnet slightly proud of its pocket.
 - The 10-wire run between paired modules is the tightest fit.
 - The firmware hasn't been compiled. Expect small fixes on the first build.
