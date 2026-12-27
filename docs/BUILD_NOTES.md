@@ -86,16 +86,17 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 
 ## First power-up
 
-1. Arduino IDE: install the ESP32 boards package, plus the UniversalTelegramBot and ArduinoJson libraries. Board: "ESP32 Dev Module".
-2. Make a bot with @BotFather and get chat IDs from @userinfobot. Copy `secrets.example.h` to `secrets.h` next to the sketch and fill in the token, chat IDs and WiFi details. `secrets.h` is gitignored.
+1. Arduino IDE: install the ESP32 boards package, plus the UniversalTelegramBot, ArduinoJson (6.21.x, not 7.x) and WiFiManager libraries. Board: "ESP32 Dev Module".
+2. Make a bot with @BotFather and get chat IDs from @userinfobot. Copy `secrets.example.h` to `secrets.h` next to the sketch and fill in the token, chat IDs and setup WiFi password. `secrets.h` is gitignored.
 3. Flash before closing the endplate. To reflash later, take the endplate off (2 screws).
 4. On boot, each module homes **one at a time** (about a minute total). Each one turns until its magnet trips the shared line, measures one full turn, and parks.
 5. Send `/status`. A "NOT HOMED" module means the magnet is flipped or the sensor is too far away.
 6. Calibrate: send 8 spaces, then `/nudge N 10` (or a negative number) until module N shows a clean blank. Offsets are saved.
-7. If the drums spin backwards, set `REVERSE = true`. If motors skip, raise `STEP_US`.
+7. If the drums spin backwards, set `REVERSE = true`. If motors skip, pick a slower flip speed on the settings page.
+8. Emoji board only: on the settings page set "Last 10 flaps on this board" to "Emojis".
 
 ## Known risks (none of this has been built or tested yet)
 
 - **Sensor gap:** About 1.3 mm from magnet to sensor face. If a module never trips, glue the magnet slightly proud of the pocket or sand the sensor pocket deeper.
 - **Wall hole:** The 10-wire runs between paired modules are the tightest fit. Test-fit wire through one printed enclosure before building all 8.
-- **Untested firmware:** The firmware hasn't been compiled here. Expect to fix small compile errors on the first build.
+- **Untested firmware:** The firmware compiles (ESP32 core 3.3.13) but hasn't run on a full board.
