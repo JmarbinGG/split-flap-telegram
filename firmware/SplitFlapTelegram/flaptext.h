@@ -6,27 +6,45 @@ const char LETTERS[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ";   // same on every board, 
 const int NUM_CHARS = 37;                               // flaps per drum
 const int FIRST_EXTRA = 27;                             // drum spot of the first digit or emoji
 
-// Emoji flaps in drum order. On the board they are stored as the codes 1-10, which no message can contain.
+// What the last 10 flaps of a board are.
+enum FlapSet { NUMBERS = 0, EMOJI_SET_1 = 1, EMOJI_SET_2 = 2 };
+
+// Emoji flaps in drum order, one row per set. On the board they are stored as the codes 1-10, which no message can
+// contain. Spot 1 is the heart in both sets, so <3 works on either.
 struct EmojiFlap { uint32_t cp; const char* utf8; };
-const EmojiFlap EMOJI[10] = {
-  { 0x2764,  "\xE2\x9D\xA4\xEF\xB8\x8F" },   // red heart
-  { 0x1F970, "\xF0\x9F\xA5\xB0" },           // smiling face with hearts
-  { 0x1F435, "\xF0\x9F\x90\xB5" },           // monkey face
-  { 0x1F618, "\xF0\x9F\x98\x98" },           // face blowing a kiss
-  { 0x1F63C, "\xF0\x9F\x98\xBC" },           // cat with wry smile
-  { 0x1F440, "\xF0\x9F\x91\x80" },           // eyes
-  { 0x1F60A, "\xF0\x9F\x98\x8A" },           // smiling face with smiling eyes
-  { 0x1F60B, "\xF0\x9F\x98\x8B" },           // face savoring food
-  { 0x1F622, "\xF0\x9F\x98\xA2" },           // crying face
-  { 0x1FAF0, "\xF0\x9F\xAB\xB0" },           // finger heart
+const EmojiFlap EMOJI[2][10] = {
+  {
+    { 0x2764,  "\xE2\x9D\xA4\xEF\xB8\x8F" },   // red heart
+    { 0x1F970, "\xF0\x9F\xA5\xB0" },           // smiling face with hearts
+    { 0x1F435, "\xF0\x9F\x90\xB5" },           // monkey face
+    { 0x1F618, "\xF0\x9F\x98\x98" },           // face blowing a kiss
+    { 0x1F63C, "\xF0\x9F\x98\xBC" },           // cat with wry smile
+    { 0x1F440, "\xF0\x9F\x91\x80" },           // eyes
+    { 0x1F60A, "\xF0\x9F\x98\x8A" },           // smiling face with smiling eyes
+    { 0x1F60B, "\xF0\x9F\x98\x8B" },           // face savoring food
+    { 0x1F622, "\xF0\x9F\x98\xA2" },           // crying face
+    { 0x1FAF0, "\xF0\x9F\xAB\xB0" },           // finger heart
+  },
+  {
+    { 0x2764,  "\xE2\x9D\xA4\xEF\xB8\x8F" },   // red heart
+    { 0x1F494, "\xF0\x9F\x92\x94" },           // broken heart
+    { 0x1F62D, "\xF0\x9F\x98\xAD" },           // loudly crying face
+    { 0x1F622, "\xF0\x9F\x98\xA2" },           // crying face
+    { 0x1F60B, "\xF0\x9F\x98\x8B" },           // face savoring food
+    { 0x1F914, "\xF0\x9F\xA4\x94" },           // thinking face
+    { 0x1F430, "\xF0\x9F\x90\xB0" },           // rabbit face
+    { 0x1F440, "\xF0\x9F\x91\x80" },           // eyes
+    { 0x1F634, "\xF0\x9F\x98\xB4" },           // sleeping face
+    { 0x1F9D1, "\xF0\x9F\xA7\x91" },           // person: the custom flap. Boy and man emojis show it too.
+  },
 };
 
 // Drum spot of a flap code: 0 = blank, 1-26 = A-Z, 27-36 = digits or emojis. -1 = not on this board.
-int flapIndex(char c, bool emojiFlaps) {
+int flapIndex(char c, int flapSet) {
   if (c == ' ') return 0;
   if (c >= 'A' && c <= 'Z') return c - 'A' + 1;
-  if (!emojiFlaps && c >= '0' && c <= '9') return FIRST_EXTRA + (c - '0');
-  if (emojiFlaps && c >= 1 && c <= 10) return FIRST_EXTRA + (c - 1);
+  if (flapSet == NUMBERS && c >= '0' && c <= '9') return FIRST_EXTRA + (c - '0');
+  if (flapSet != NUMBERS && c >= 1 && c <= 10) return FIRST_EXTRA + (c - 1);
   return -1;
 }
 
@@ -64,12 +82,12 @@ uint32_t nextCodepoint(const String& s, unsigned& i) {
 }
 
 // Message -> flap codes. Anything without a flap on this board becomes a blank.
-String normalize(const String& in, bool emojiFlaps) {
+String normalize(const String& in, int flapSet) {
   String out;
   unsigned i = 0;
   while (i < in.length()) {
-    if (in[i] == '<' && i + 1 < in.length() && in[i + 1] == '3') { out += emojiFlaps ? (char)1 : ' '; i += 2; continue; }
-    if (emojiFlaps && in[i] >= '0' && in[i] <= '9') {
+    if (in[i] == '<' && i + 1 < in.length() && in[i + 1] == '3') { out += flapSet != NUMBERS ? (char)1 : ' '; i += 2; continue; }
+    if (flapSet != NUMBERS && in[i] >= '0' && in[i] <= '9') {
       String digits;
       while (i < in.length() && in[i] >= '0' && in[i] <= '9') digits += in[i++];
       if (out.length() && out[out.length() - 1] != ' ') out += ' ';
@@ -83,9 +101,10 @@ String normalize(const String& in, bool emojiFlaps) {
     char c = ' ';
     if (cp < 0x80) {
       c = toupper((int)cp);
-      if (c < ' ' || flapIndex(c, emojiFlaps) < 0) c = ' ';                           // control bytes are not flap codes
-    } else if (emojiFlaps) {
-      for (int k = 0; k < 10; k++) if (EMOJI[k].cp == cp) c = k + 1;
+      if (c < ' ' || flapIndex(c, flapSet) < 0) c = ' ';                           // control bytes are not flap codes
+    } else if (flapSet != NUMBERS) {
+      if (cp == 0x1F466 || cp == 0x1F468) cp = 0x1F9D1;                                // boy, man -> person
+      for (int k = 0; k < 10; k++) if (EMOJI[flapSet - 1][k].cp == cp) c = k + 1;
     }
     out += c;
   }
@@ -93,11 +112,11 @@ String normalize(const String& in, bool emojiFlaps) {
 }
 
 // Flap codes -> UTF-8, for Telegram replies and the settings page.
-String readable(const String& codes) {
+String readable(const String& codes, int flapSet) {
   String s;
   for (unsigned i = 0; i < codes.length(); i++) {
     char c = codes[i];
-    if (c >= 1 && c <= 10) s += EMOJI[c - 1].utf8; else s += c;
+    if (flapSet != NUMBERS && c >= 1 && c <= 10) s += EMOJI[flapSet - 1][c - 1].utf8; else s += c;
   }
   return s;
 }

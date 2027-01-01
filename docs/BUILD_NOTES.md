@@ -93,7 +93,7 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 5. Send `/status`. A "NOT HOMED" module means the magnet is flipped or the sensor is too far away.
 6. Calibrate: send 8 spaces, then `/nudge N 10` (or a negative number) until module N shows a clean blank. Offsets are saved.
 7. If the drums spin backwards, set `REVERSE = true`. If motors skip, pick a slower flip speed on the settings page.
-8. Emoji board only: on the settings page set "Last 10 flaps on this board" to "Emojis".
+8. Emoji board only: on the settings page set "Last 10 flaps on this board" to the set you printed (Set 1 or Set 2).
 
 ## Known risks (none of this has been built or tested yet)
 

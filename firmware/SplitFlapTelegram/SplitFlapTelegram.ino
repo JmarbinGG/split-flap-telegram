@@ -85,7 +85,7 @@ struct Settings {
   String bootMsg = "HELLO";       // shown after homing at power-up
   int holdS = 4;                  // seconds each page of a long message stays up
   int stepUs = STEP_US_DEFAULT;
-  bool emojiFlaps = false;        // false: 0-9 flaps, true: emoji flaps
+  int flapSet = NUMBERS;          // last 10 flaps: NUMBERS, EMOJI_SET_1 or EMOJI_SET_2
 } cfg;
 String lastReport = "Not homed yet.";
 String lastShown = "";
@@ -203,7 +203,7 @@ String homeAll() {
 
 void showText(const String& s) {   // s is exactly NUM_MODULES chars
   for (int i = 0; i < NUM_MODULES; i++) {
-    int idx = max(0, flapIndex(s[i], cfg.emojiFlaps));   // no such flap = blank
+    int idx = max(0, flapIndex(s[i], cfg.flapSet));   // no such flap = blank
     portENTER_CRITICAL(&mux);
     Module& m = mods[i];
     m.charIdx = idx;
@@ -219,7 +219,7 @@ uint32_t pageShownAt = 0;
 bool pageWaiting = false;
 
 void queueMessage(String text) {
-  text = normalize(text, cfg.emojiFlaps);
+  text = normalize(text, cfg.flapSet);
   pageCount = 0; pageIdx = 0;
   String line;
   int start = 0;
@@ -258,14 +258,14 @@ void loadSettings() {
   cfg.bootMsg = prefs.getString("boot", cfg.bootMsg);
   cfg.holdS = constrain(prefs.getInt("hold", cfg.holdS), 2, 15);
   cfg.stepUs = constrain(prefs.getInt("step", cfg.stepUs), 1600, 4000);
-  cfg.emojiFlaps = prefs.getBool("emoji", cfg.emojiFlaps);
+  cfg.flapSet = constrain(prefs.getInt("flaps", cfg.flapSet), NUMBERS, EMOJI_SET_2);
 }
 void saveSettings() {
   prefs.putString("name", cfg.name);
   prefs.putString("boot", cfg.bootMsg);
   prefs.putInt("hold", cfg.holdS);
   prefs.putInt("step", cfg.stepUs);
-  prefs.putBool("emoji", cfg.emojiFlaps);
+  prefs.putInt("flaps", cfg.flapSet);
 }
 void saveOffsets() {
   for (int i = 0; i < NUM_MODULES; i++) prefs.putInt(("o" + String(i)).c_str(), mods[i].offset);
@@ -291,7 +291,7 @@ void handleMessage(const String& chat, String text) {
   text.trim();
   if (text == "/start" || text == "/help") {
     bot.sendMessage(chat, String("Send any text to show it, 8 per page.\n") +
-                          (cfg.emojiFlaps ? "Emojis: " + readable("\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A") + " (<3 also works). Numbers get spelled out.\n"
+                          (cfg.flapSet != NUMBERS ? "Emojis: " + readable("\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A", cfg.flapSet) + " (<3 also works). Numbers get spelled out.\n"
                                           : String("Letters and numbers only.\n")) +
                           "/home - re-home all modules (about a minute)\n"
                           "/nudge N D - shift module N (1-8) by D steps, e.g. /nudge 3 -12\n"
@@ -329,7 +329,7 @@ void handleMessage(const String& chat, String text) {
     queueMessage(text);
     String shown;
     for (int i = 0; i < pageCount; i++) { if (i) shown += " | "; shown += pages[i]; }
-    bot.sendMessage(chat, "Showing: " + readable(shown));
+    bot.sendMessage(chat, "Showing: " + readable(shown, cfg.flapSet));
   }
 }
 
@@ -399,7 +399,7 @@ void handleRoot() {
   for (int i = 0; i < NUM_MODULES; i++) {
     char c = (i < (int)now.length()) ? now[i] : ' ';
     if (c == ' ') h += F("<span>&nbsp;</span>");
-    else h += "<span>" + readable(String(c)) + "</span>";
+    else h += "<span>" + readable(String(c), cfg.flapSet) + "</span>";
   }
   h += F("</div>");
 
@@ -422,8 +422,9 @@ void handleRoot() {
   for (int i = 0; i < 5; i++)
     h += "<option value='" + String(speeds[i]) + "'" + (cfg.stepUs == speeds[i] ? " selected" : "") + ">" + names[i] + "</option>";
   h += F("</select><label>Last 10 flaps on this board</label><select name='flaps'>");
-  h += String("<option value='num'") + (cfg.emojiFlaps ? "" : " selected") + ">Numbers 0-9</option>";
-  h += String("<option value='emoji'") + (cfg.emojiFlaps ? " selected" : "") + ">Emojis</option>";
+  for (int i = NUMBERS; i <= EMOJI_SET_2; i++)
+    h += "<option value='" + String(i) + "'" + (cfg.flapSet == i ? " selected" : "") + ">" +
+         (i == NUMBERS ? String("Numbers 0-9") : "Set " + String(i) + ": " + readable("\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A", i)) + "</option>";
   h += F("</select><button type='submit'>Save</button></form>");
 
   h += F("<form method='post' action='/cal'><h2>Calibrate letters</h2>"
@@ -437,7 +438,7 @@ void handleRoot() {
          "<button class='alt' name='a' value='blank'>All blank</button>"
          "<button class='alt' name='a' value='abc'>ABCDEFGH</button>"
          "<button class='alt' name='a' value='extra'>");
-  h += cfg.emojiFlaps ? "First 8 emojis" : "12345678";
+  h += cfg.flapSet != NUMBERS ? "First 8 emojis" : "12345678";
   h += F("</button></div></form>");
 
   h += F("<h2>Status</h2><small>");
@@ -463,7 +464,7 @@ void handleSave() {
   if (server.hasArg("boot")) cfg.bootMsg = server.arg("boot").substring(0, 64);
   if (server.hasArg("hold")) cfg.holdS = constrain(server.arg("hold").toInt(), 2, 15);
   if (server.hasArg("step")) cfg.stepUs = constrain(server.arg("step").toInt(), 1600, 4000);
-  if (server.hasArg("flaps")) cfg.emojiFlaps = server.arg("flaps") == "emoji";
+  if (server.hasArg("flaps")) cfg.flapSet = constrain(server.arg("flaps").toInt(), NUMBERS, EMOJI_SET_2);
   saveSettings();
   applySpeed();
   redirect("Saved.");
@@ -489,7 +490,7 @@ void handleAction() {
   else if (a == "blank") { queueMessage(""); redirect("All blank."); }
   else if (a == "abc") { queueMessage("ABCDEFGH"); redirect("Showing ABCDEFGH."); }
   else if (a == "extra") {
-    queueMessage(cfg.emojiFlaps ? readable("\x01\x02\x03\x04\x05\x06\x07\x08") : String("12345678"));
+    queueMessage(cfg.flapSet != NUMBERS ? readable("\x01\x02\x03\x04\x05\x06\x07\x08", cfg.flapSet) : String("12345678"));
     redirect("Showing the test pattern.");
   }
   else if (a == "wifi") {

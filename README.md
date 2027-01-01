@@ -54,7 +54,8 @@ A board can have ten emojis in place of 0-9, in this order after Z: ❤️ 🥰 
 
 - Print `stl/emoji-flaps/Emoji board flaps - P1S 2-color.3mf` (P1S, 0.4 mm nozzle, black + ash grey). Plate 1 is 5 test flaps, plate 2 the other 21 letters, plate 3 the 11 emoji flaps. All three plates make one module's 37 flaps, so a full board needs 8 of each.
 - The 11 emoji flaps replace Z/0 through 9/Blank. The flap body is Morgan's; only the inlays are new.
-- On the settings page, set **Last 10 flaps on this board** to **Emojis**. A board with number flaps stays on **Numbers 0-9**. Both run the same firmware.
+- On the settings page, set **Last 10 flaps on this board** to **Set 1**. A board with number flaps stays on **Numbers 0-9**. Both run the same firmware.
+- **Set 2** in the same list is for a second board: ❤️ 💔 😭 😢 😋 🤔 🐰 👀 😴 and one custom flap, in that order. Send 🧑, 👦 or 👨 to show the custom flap. Its print files are not in this repo.
 - An emoji board has no digits, so numbers are spelled out: `7` shows as `SEVEN`, `2026` as `TWO ZERO TWO SIX`.
 
 ---
