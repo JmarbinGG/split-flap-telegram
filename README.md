@@ -13,7 +13,7 @@ This is a remix of **[Morgan Manly's Split Flap Display](https://github.com/Manl
 | Messages | Web interface | Telegram bot |
 | Width | 320 mm | ~334 mm (deeper left endplate holds the ESP32) |
 
-> **Status: rev 0, not yet built or tested.** The modified parts and the firmware have not been printed or compiled yet. Build one test module first (see below) before printing all eight.
+> **Status: rev 0, not yet built or tested.** The firmware compiles but has not run on a full board, and the emoji flaps have not been printed. Build one test module first (see below) before printing all eight.
 
 ---
 
@@ -23,8 +23,10 @@ This is a remix of **[Morgan Manly's Split Flap Display](https://github.com/Manl
 stl/
   modified/        4 parts changed for this remix (print these instead of the originals)
   original/        Morgan's unchanged parts + all 37 flaps
+  emoji-flaps/     optional: 11 flaps that swap 0-9 for ten emojis
 firmware/
   SplitFlapTelegram/SplitFlapTelegram.ino
+  SplitFlapTelegram/flaptext.h          flap order, emoji handling
   SplitFlapTelegram/secrets.example.h   template: copy to secrets.h (gitignored)
 docs/
   BUILD_NOTES.md   full wiring, pin tables, first power-up
@@ -43,6 +45,18 @@ docs/
 ### Original parts (unchanged, from Morgan)
 
 Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Plate L, Endplate R (×1 each), and the flaps (37 per module: blank, A–Z, 0–9).
+
+### Emoji flaps (optional)
+
+A board can have ten emojis in place of 0-9, in this order after Z: ❤️ 🥰 🐵 😘 😼 👀 😊 😋 😢 🫰
+
+![The ten emoji flaps](stl/emoji-flaps/preview.png)
+
+- Print `stl/emoji-flaps/Emoji board flaps - P1S 2-color.3mf` (P1S, 0.4 mm nozzle, black + ash grey). Plate 1 is 5 test flaps, plate 2 the other 21 letters, plate 3 the 11 emoji flaps. All three plates make one module's 37 flaps, so a full board needs 8 of each.
+- The 11 emoji flaps replace Z/0 through 9/Blank. The flap body is Morgan's; only the inlays are new.
+- On the settings page, set **Last 10 flaps on this board** to **Set 1**. A board with number flaps stays on **Numbers 0-9**. Both run the same firmware.
+- **Set 2** in the same list is for a second board: ❤️ 💔 😭 😢 😋 🤔 🐰 👀 😴 and one custom flap, in that order. Send 🧑, 👦 or 👨 to show the custom flap. Its print files are not in this repo.
+- An emoji board has no digits, so numbers are spelled out: `7` shows as `SEVEN`, `2026` as `TWO ZERO TWO SIX`.
 
 ---
 
@@ -75,26 +89,29 @@ Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Pl
 ## Firmware setup
 
 1. Arduino IDE → install the **ESP32** boards package. Board: **ESP32 Dev Module**.
-2. Install the libraries **UniversalTelegramBot** (Brian Lough) and **ArduinoJson**.
+2. Install the libraries **UniversalTelegramBot** (Brian Lough), **ArduinoJson** (6.21.x, not 7.x) and **WiFiManager** (tzapu).
 3. Create a bot with **@BotFather** and copy its token. Get the chat IDs of everyone allowed to send messages from **@userinfobot**.
-4. In `firmware/SplitFlapTelegram/`, copy `secrets.example.h` to `secrets.h` and fill in your WiFi name and password, bot token and allowed chat IDs.
+4. In `firmware/SplitFlapTelegram/`, copy `secrets.example.h` to `secrets.h` and fill in your bot token, allowed chat IDs and a password for the setup WiFi.
 5. Flash.
+6. Join the **SplitFlap-Setup** WiFi from your phone and pick your home network. After that the settings page is at `http://splitflap.local`.
 
-`secrets.h` is in `.gitignore`, so your real WiFi password and bot token stay out of git. Anyone with the token can control the board, so never share it.
+`secrets.h` is in `.gitignore`, so your real passwords and bot token stay out of git. Anyone with the token can control the board, so never share it.
 
 ### Telegram commands
 
 | Command | Does |
 |---|---|
-| any text | shows it, 8 characters per page (`<3` or ❤️ = heart, if you add a heart flap) |
+| any text | shows it, 8 characters per page (emojis and `<3` work on an emoji board) |
 | `/home` | re-homes all modules (~1 min) |
 | `/nudge N D` | shift module N by D steps (fine calibration) |
 | `/cal N S` | set module N's offset to S steps |
 | `/status` | offsets, measured steps per turn, errors |
+| `/settings` | link to the settings page |
+| `/wifireset` | forget the WiFi and reopen setup |
 
 ### Calibration
 
-Send 8 spaces, then use `/nudge N 10` or `/nudge N -10` until module N shows a clean blank. Offsets are saved on the ESP32. If the drums spin backwards, set `REVERSE = true`. If motors skip, raise `STEP_US`.
+Send 8 spaces, then use `/nudge N 10` or `/nudge N -10` until module N shows a clean blank. Offsets are saved on the ESP32. If the drums spin backwards, set `REVERSE = true`. If motors skip, pick a slower flip speed on the settings page.
 
 ---
 
@@ -108,8 +125,8 @@ Send 8 spaces, then use `/nudge N 10` or `/nudge N -10` until module N shows a c
 
 - The ~1.3 mm sensor gap is untested. If a module won't home, seat the magnet slightly proud of its pocket.
 - The 10-wire run between paired modules is the tightest fit.
-- The firmware hasn't been compiled. Expect small fixes on the first build.
-- Morgan's flap set has no heart. To add one, swap a digit flap for a heart design and put `~` in the firmware's `CHARSET`.
+- The firmware compiles (ESP32 core 3.3.13) but hasn't run on a full board.
+- The emoji flaps slice cleanly but haven't been printed.
 
 ---
 
