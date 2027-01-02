@@ -20,7 +20,7 @@ Use Morgan's files for everything except these 4 replacements.
 - **Magnet:** Your 5 × 3 sits in a new ⌀5.2 × 3.1 pocket in the hub at the drum's **far** end, 9 mm from the axis. His 3 × 1 notch at the motor end is no longer used.
 - **Hall sensor:** Each drum's far end faces the next module's side wall, 1.1 mm away. So the sensor for drum *k* sits in a pocket on the **outside of module k+1's wall**, 9 mm left of the axis. The sensor for drum 8 sits in Sandwich Plate R.
 - **Sensor wires:** A 3.2 × 1.0 mm groove runs down and back from the sensor pocket to the electronics bay. The three legs lie in the groove; solder thin wire on at the bay end. On Sandwich Plate R the legs go straight through the plate into the endplate cavity instead.
-- **ESP32:** Lives in the deeper left endplate, along with your barrel jack (⌀8.2 hole, 14 mm clear around it, drill bigger if your jack needs it). The endplate screws become M3 × 18 (M3 × 22 would hit module 1).
+- **ESP32:** Lives in the deeper left endplate, along with your barrel jack. The hole is ⌀11.7, so an 8 mm jack needs a washer wider than that. Older prints have a loose curved piece near the top of the wall by this hole: snap it out. A broken screw peg can be glued back; the screw runs through it and holds it in compression. The endplate screws become M3 × 18 (M3 × 22 would hit module 1).
 
 ## Electronics
 

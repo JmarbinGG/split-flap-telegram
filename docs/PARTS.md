@@ -12,7 +12,7 @@ Prices are rough AliExpress prices and change constantly. Search links are used 
 | 5 × 3 mm neodymium disc magnet | 8 | Packs of 50 |
 | ESP32-WROOM-32 devkit, 30-pin | 1 | Not a C3 or S2 |
 | 470 µF electrolytic capacitor | 1 | Across the 5 V rail |
-| DC barrel jack, panel mount, 5.5 × 2.1 mm | 1 | Fits a ⌀8.2 mm hole; drill bigger if yours needs it |
+| DC barrel jack, panel mount, 5.5 × 2.1 mm | 1 | Endplate L's hole is ⌀11.7 mm; an 8 mm jack needs a washer wider than that |
 | 5 V supply, 2 A or more | 1 | [search](https://www.aliexpress.com/w/wholesale-5v-3a-power-adapter-5.5x2.1.html). Center-positive. A phone charger with a cut cable also works |
 
 ## Hardware
