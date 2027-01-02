@@ -90,8 +90,8 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 
 **300 mm rods.** These are too short for the standard parts (8 enclosures alone are 303 mm). Use `Enclosure - RIGHT END for 300 mm rods.stl` as module 8 and 4 × `Plate L nut spacer.stl`. **Designed from the STLs and sliced, not test-printed yet.**
 
-1. In module 8, put nuts in the two front hex pockets (from inside) and in both side slots of each back corner.
-2. Screw the four rods in from the left: through the front nuts, and through the deeper of the two back nuts. Each should end about 7 mm short of module 8's open edge.
+1. Before the drum goes into module 8, put nuts in the two front hex pockets (from inside) and in both side slots of each back corner.
+2. Screw the four rods in from the left, holding each front nut in its pocket with a finger: through the front nuts, and through the deeper of the two back nuts. Each should end about 7 mm short of module 8's open edge.
 3. Slide on modules 7 to 1, then Plate L. Fill its hex pockets with the spacers and tighten a nut on each rod outside them, a little at a time, only until snug. The front nuts sit on 0.8 mm of plastic.
 4. Screw Plate R to module 8's two back corners with M3 × 8. Its two front holes stay empty, so its front edge is not clamped.
 5. Endplate L's top front corner overlaps the nut there by up to about 1 mm. Shave the inside of that corner until the endplate seats.
