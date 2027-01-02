@@ -67,7 +67,7 @@ Center gear, gear plate, motor gear, shim, wire retainer (×8 each), Sandwich Pl
 3. **Print the rest.** PLA as Morgan designed it. About 700–800 g total. Flaps print best with a 0.2 mm nozzle at 0.1 mm layers; AMS waste is small if every plate is full.
 4. **Wire it:** [docs/BUILD_NOTES.md](docs/BUILD_NOTES.md).
 5. **Flash** before closing the left endplate.
-6. **Assemble** on four M3 threaded rods, each about 308 mm (300 mm pre-cut also works; 310 mm or longer won't fit).
+6. **Assemble** on four M3 threaded rods, each about 314 mm. 300 mm rods are too short for the standard parts; they only work with the modified right-end enclosure (see [Threaded rods](docs/BUILD_NOTES.md#threaded-rods)).
 7. **Calibrate** each module from Telegram.
 
 ---

@@ -20,11 +20,11 @@ Prices are rough AliExpress prices and change constantly. Search links are used 
 | Part | Qty | Link |
 |---|---|---|
 | M3 × 30 countersunk screws | 32 | [search](https://www.aliexpress.com/w/wholesale-m3-countersunk-hex-socket-screw-304.html) |
-| M3 × 8 countersunk screws | 2 | same listing (Endplate R) |
+| M3 × 8 countersunk screws | 2 (4 with 300 mm rods) | same listing (Endplate R; 300 mm rods also need 2 for Sandwich Plate R) |
 | M3 × 18 countersunk screws | 2 | same listing (Endplate L) |
-| M3 nuts | 40 | [search](https://www.aliexpress.com/w/wholesale-m3-hex-nut-304.html) |
-| M3 threaded rod | 4 × ~308 mm | [300 mm pre-cut](https://www.aliexpress.us/item/3256807982410128.html) works with no cutting; or cut 500 mm rods to ~308. Not 310+ |
-| M3 × 5 mm brass heat-set inserts | 4 | [listing](https://www.aliexpress.com/item/1005004317573745.html) |
+| M3 nuts | 40 (42 with 300 mm rods) | [search](https://www.aliexpress.com/w/wholesale-m3-hex-nut-304.html) |
+| M3 threaded rod | 4 × ~314 mm | Cut from 500 mm rods. 300 mm rods only work with the modified right-end enclosure, see [Threaded rods](BUILD_NOTES.md#threaded-rods) |
+| M3 × 5 mm long, **5 mm OD** brass heat-set inserts | 4 | [listing](https://www.aliexpress.com/item/1005004317573745.html). The holes are 4.5 mm, so 4 mm OD inserts won't grip |
 
 ## Supplies
 
