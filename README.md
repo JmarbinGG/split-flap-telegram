@@ -38,7 +38,8 @@ docs/
 | `Character Drum - 5x3 magnet.stl` | 8 | ⌀5.2 × 3.1 mm magnet pocket in the far-end hub, 9 mm from the axis |
 | `Enclosure - outer sensor.stl` | 8 | A3144 pocket + 3.2 × 1 mm wire groove on the outside of the side wall |
 | `Sandwich Plate R - sensor.stl` | 1 | Sensor pocket for module 8 |
-| `Endplate L - ESP32 box.stl` | 1 | 14 mm deeper; holds the ESP32 devkit and a barrel jack (⌀8.2 hole) |
+| `Endplate L - ESP32 box.stl` | 1 | 14 mm deeper; holds the ESP32 devkit and a barrel jack (⌀11.7 hole, so an 8 mm jack needs a washer). Prints without supports |
+| `Endplate L spare peg.stl` | 0 | Only if a screw peg breaks off and is lost |
 
 ### Original parts (unchanged, from Morgan)
 
