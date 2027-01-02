@@ -78,11 +78,25 @@ Use thin wire (28–30 AWG). Solder straight through or use pin headers, whateve
 ## Hardware (from his list, adjusted)
 
 - M3 × 30 countersunk ×32
-- M3 nuts ×40
-- M3 heat-set inserts ×4
-- M3 threaded rod ×4, each about 308 mm: they run from Sandwich L's nut traps into Sandwich R's blind holes, so the 8 × 37.9 + 11 = 314 mm formula is about 5 mm too long. 300 mm pre-cut rods also work.
+- M3 nuts ×40 (42 with 300 mm rods)
+- M3 heat-set inserts ×4, 5 mm OD × 5 mm long (the holes are 4.5 mm)
+- M3 threaded rod ×4, each about 314 mm (8 × 37.9 + 11), or 300 mm with the right-end enclosure. See [Threaded rods](#threaded-rods).
 - M3 × 18 ×2 for Endplate L
-- M3 × 8 ×2 for Endplate R
+- M3 × 8 ×2 for Endplate R (plus 2 for Sandwich Plate R with 300 mm rods)
+
+## Threaded rods
+
+**Standard, about 314 mm.** The rods go right through both sandwich plates, with a nut on each end. From the nut pocket in Plate L to the outer face of Plate R is 306.5 mm, and two nuts bring that to about 311.3 mm. Keep the rod no more than 4 mm past Plate R's outer face, or Endplate R won't close; let any extra stick out on the left, into the ESP32 box. Measure your real stack before cutting.
+
+**300 mm rods.** These are too short for the standard parts (8 enclosures alone are 303 mm). Use `Enclosure - RIGHT END for 300 mm rods.stl` as module 8 and 4 × `Plate L nut spacer.stl`. **Designed from the STLs and sliced, not test-printed yet.**
+
+1. In module 8, put nuts in the two front hex pockets (from inside) and in both side slots of each back corner.
+2. Screw the four rods in from the left: through the front nuts, and through the deeper of the two back nuts. Each should end about 7 mm short of module 8's open edge.
+3. Slide on modules 7 to 1, then Plate L. Fill its hex pockets with the spacers and tighten a nut on each rod outside them, a little at a time, only until snug. The front nuts sit on 0.8 mm of plastic.
+4. Screw Plate R to module 8's two back corners with M3 × 8. Its two front holes stay empty, so its front edge is not clamped.
+5. Endplate L's top front corner overlaps the nut there by up to about 1 mm. Shave the inside of that corner until the endplate seats.
+
+Rebuild the files with `python3 tools/build_end_enclosure.py stl <output folder>`. The right-end enclosure also accepts 314 mm rods.
 
 ## First power-up
 
